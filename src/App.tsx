@@ -62,13 +62,13 @@ const MEALS = [
   { name: 'Ramen', emoji: '🍜' },
 ];
 
-const LOCAL_STORAGE_SENDER_ID = 'Your Crush's Name-chat-sender-id';
-const LOCAL_STORAGE_DISPLAY_NAME = 'Your Crush's Name-chat-display-name';
-const LOCAL_STORAGE_DATE = 'Your Crush's Name-date-choice';
-const LOCAL_STORAGE_TIME = 'Your Crush's Name-time-choice';
-const LOCAL_STORAGE_MEAL = 'Your Crush's Name-meal-choice';
-const LOCAL_STORAGE_PAID = 'Your Crush's Name-paid-confirmed';
-const LOCAL_STORAGE_IS_ADMIN = 'Your Crush's Name-invite-is-admin';
+const LOCAL_STORAGE_SENDER_ID = 'crush-chat-sender-id';
+const LOCAL_STORAGE_DISPLAY_NAME = 'crush-chat-display-name';
+const LOCAL_STORAGE_DATE = 'crush-date-choice';
+const LOCAL_STORAGE_TIME = 'crush-time-choice';
+const LOCAL_STORAGE_MEAL = 'crush-meal-choice';
+const LOCAL_STORAGE_PAID = 'crush-paid-confirmed';
+const LOCAL_STORAGE_IS_ADMIN = 'crush-invite-is-admin';
 
 function getButtonBounds(el: HTMLElement) {
   const w = el.offsetWidth;
@@ -426,7 +426,7 @@ export default function App() {
       const url = new URL(window.location.href);
       url.searchParams.delete('step');
       url.searchParams.delete('admin');
-      window.prompt('Copy invite link for Your Crush's Name (Visitor View):', url.toString());
+      window.prompt("Copy invite link for your crush (Visitor View):", url.toString());
     }
   };
 
@@ -466,7 +466,7 @@ export default function App() {
     const timeText = selectedTime || '6:00 PM';
     const mealText = selectedMeal || 'Surprise treat';
     return (
-      `💖 Your Crush's Name said YES to your date invite! 💖\n\n` +
+      `💖 [Your Crush's Name] said YES to your date invite! 💖\n\n` +
       `📅 Date: ${dateText}\n` +
       `⏰ Time: ${timeText}\n` +
       `🍽️ Craving: ${mealText}\n` +
@@ -481,17 +481,17 @@ export default function App() {
     const t = overrideTime || selectedTime || '6:00 PM';
     const m = overrideMeal || selectedMeal || 'Surprise treat';
     const notifyContent =
-      `💖 RSVP Confirmed: Your Crush's Name said YES! 💖\n\n` +
+      `💖 RSVP Confirmed: [Your Crush's Name] said YES! 💖\n\n` +
       `📅 Date: ${d}\n` +
       `⏰ Time: ${t}\n` +
       `🍽️ Craving: ${m}\n` +
       `🚗 Ready by 6 PM! Can't wait! 🥰✨`;
 
-    const msgId = 'Your Crush's Name_admin_msg';
+    const msgId = 'crush_admin_msg';
     const newMsg: ChatItem = {
       id: msgId,
-      senderId: 'Your Crush's Name_auto_rsvp',
-      senderName: 'Your Crush's Name (RSVP)',
+      senderId: 'crush_auto_rsvp',
+      senderName: "Your Crush's Name (RSVP)",
       content: notifyContent,
       createdAt: new Date().toISOString(),
     };
@@ -510,7 +510,7 @@ export default function App() {
   };
 
   const handleNotifyEmail = () => {
-    const subject = encodeURIComponent('Your Crush's Name said YES! 💖 (Date Invite RSVP)');
+    const subject = encodeURIComponent("[Your Crush's Name] said YES! 💖 (Date Invite RSVP)");
     const body = encodeURIComponent(generateNotificationSummary());
     window.open(`mailto:?subject=${subject}&body=${body}`, '_blank');
   };
@@ -574,7 +574,7 @@ export default function App() {
               type="button"
               onClick={() => goToStep(6)}
               className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-rose-300 shadow-md text-rose-900 transition-all flex items-center gap-1.5"
-              title="Admin: View Your Crush's Name's selected choices & chat on the last page"
+              title="Admin: View your crush's selected choices & chat on the last page"
             >
               <Crown size={14} className="text-amber-500 group-hover:scale-110 transition-transform" />
               <span>Admin: Responses &amp; Chat</span>
@@ -646,7 +646,7 @@ export default function App() {
 
           <section className={`step${step === 1 ? ' is-active' : ''}`} data-step="1">
             <AnimatedTeddy />
-            <h1>Your Crush's Name, I like you so much.</h1>
+            <h1>[Your Crush's Name], I like you so much.</h1>
             <div className="intro-copy">
               <p>
                 Actually, I’ve liked you since the very first time I saw you in 11th. The moment I saw you, I fell for you… like I was falling into a black hole. Till 12th I was stuck in the event...
@@ -688,7 +688,7 @@ export default function App() {
                   <span className="admin-creator-pill">Secret Admin Mode</span>
                 </div>
                 <p className="admin-creator-desc">
-                  Check what Your Crush's Name selected (date, time, food vibe) &amp; what she wants to talk about.
+                  Check what your crush selected (date, time, food vibe) &amp; what she wants to talk about.
                 </p>
                 <div className="admin-creator-actions">
                   <button
@@ -863,7 +863,7 @@ export default function App() {
                 <div className="admin-responses-top">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                     <Crown size={15} className="text-amber-600" />
-                    <span>Admin Panel: What Your Crush's Name Selected &amp; Chat</span>
+                    <span>Admin Panel: What Your Crush Selected &amp; Chat</span>
                   </div>
                   <span className="text-[11px] font-semibold text-rose-700 bg-rose-100/90 px-2 py-0.5 rounded-full border border-rose-200/80">
                     Confirmed Choices
@@ -877,7 +877,7 @@ export default function App() {
                   </div>
                   <div className="admin-selection-item">
                     <span className="admin-label">📅 Chosen Date</span>
-                    <span className="admin-val">{selectedDate || 'Waiting for Your Crush's Name to pick'}</span>
+                    <span className="admin-val">{selectedDate || "Waiting for your crush to pick"}</span>
                   </div>
                   <div className="admin-selection-item">
                     <span className="admin-label">⏰ Chosen Time</span>
@@ -920,7 +920,7 @@ export default function App() {
                     type="button"
                     onClick={copyInviteLink}
                     className="admin-card-btn secondary"
-                    title="Copy clean invitation link for Your Crush's Name"
+                    title="Copy clean invitation link for your crush"
                   >
                     {copiedLink ? (
                       <>
@@ -930,7 +930,7 @@ export default function App() {
                     ) : (
                       <>
                         <Copy size={13} />
-                        <span>Copy Your Crush's Name's Invite Link 💌</span>
+                        <span>Copy Your Crush's Invite Link 💌</span>
                       </>
                     )}
                   </button>
@@ -1033,209 +1033,43 @@ export default function App() {
         {step === 6 && (
           <section
             id="shared-chat"
-            className="Your Crush's Name-inline-chat"
+            className="crush-inline-chat"
             aria-label="Our shared conversation"
             data-testid="section-inline-chat"
           >
-            <header className="Your Crush's Name-inline-chat-heading">
-              <span className="Your Crush's Name-inline-chat-icon" aria-hidden="true">
+            <header className="crush-inline-chat-heading">
+              <span className="crush-inline-chat-icon" aria-hidden="true">
                 <MessageSquare size={18} />
               </span>
               <div>
-                <p className="Your Crush's Name-inline-chat-eyebrow">A little space for us</p>
+                <p className="crush-inline-chat-eyebrow">A little space for us</p>
                 <h2>Our conversation</h2>
-                <p className="Your Crush's Name-inline-chat-subtitle">The date invite, continued.</p>
+                <p className="crush-inline-chat-subtitle">The date invite, continued.</p>
               </div>
-              <span className="Your Crush's Name-inline-chat-presence">
+              <span className="crush-inline-chat-presence">
                 <i aria-hidden="true" />
                 just us
               </span>
             </header>
 
             <div
-              className="Your Crush's Name-inline-chat-thread"
+              className="crush-inline-chat-thread"
               aria-label="Messages"
               aria-live="polite"
               aria-relevant="additions text"
             >
               {messages.length === 0 ? (
-                <div className="Your Crush's Name-inline-chat-state" data-testid="status-inline-chat-empty">
+                <div className="crush-inline-chat-state" data-testid="status-inline-chat-empty">
                   <strong>Say the first thing.</strong>
                   <span>Plans, questions, little thoughts — they can all start here.</span>
                 </div>
               ) : (
-                <div className="Your Crush's Name-inline-chat-list">
-                  <div className="Your Crush's Name-inline-chat-divider">
+                <div className="crush-inline-chat-list">
+                  <div className="crush-inline-chat-divider">
                     <span>today</span>
                   </div>
                   {messages.map((msg) => {
                     const isOwn = msg.senderId === senderId;
-                    const isRsvp = msg.senderId === 'Your Crush's Name_auto_rsvp' || msg.content.includes('RSVP Confirmed');
+                    const isRsvp = msg.senderId === 'crush_auto_rsvp' || msg.content.includes('RSVP Confirmed');
                     return (
                       <article
-                        key={msg.id}
-                        className={`Your Crush's Name-inline-chat-message${isOwn ? ' is-own' : ''}`}
-                        data-testid={`inline-chat-message-${msg.id}`}
-                      >
-                        {!isOwn && (
-                          <span className="Your Crush's Name-inline-chat-avatar" aria-hidden="true">
-                            {isRsvp ? '💖' : (msg.senderName.trim().slice(0, 1).toUpperCase() || '?')}
-                          </span>
-                        )}
-                        <div className="Your Crush's Name-inline-chat-message-body">
-                          <div className="Your Crush's Name-inline-chat-meta">
-                            <span>{isOwn ? 'You' : msg.senderName}</span>
-                            <time dateTime={msg.createdAt}>{formatChatTime(msg.createdAt)}</time>
-                          </div>
-                          <div className={`Your Crush's Name-inline-chat-bubble${isRsvp ? ' is-rsvp' : ''}`}>
-                            {msg.content}
-                          </div>
-                        </div>
-                        {isOwn && !isRsvp && (
-                          <button
-                            className="Your Crush's Name-inline-chat-unsend"
-                            type="button"
-                            onClick={() => handleUnsendMessage(msg.id)}
-                            aria-label={`Unsend message`}
-                            title="Unsend message"
-                          >
-                            <Trash2 size={13} aria-hidden="true" />
-                          </button>
-                        )}
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            <form className="Your Crush's Name-inline-chat-composer" onSubmit={handleSendMessage}>
-              <div className="Your Crush's Name-inline-chat-name">
-                <label htmlFor="Your Crush's Name-inline-chat-name">Your name</label>
-                <input
-                  id="Your Crush's Name-inline-chat-name"
-                  type="text"
-                  value={chatName}
-                  onChange={(e) => setChatName(e.target.value.slice(0, 32))}
-                  placeholder="What should they call you?"
-                  maxLength={32}
-                  autoComplete="nickname"
-                  data-testid="input-inline-chat-name"
-                />
-                <span>{storedName ? 'saved for next time' : 'only shown in this chat'}</span>
-              </div>
-
-              <div className="Your Crush's Name-inline-chat-compose">
-                <label className="Your Crush's Name-inline-chat-sr-only" htmlFor="Your Crush's Name-inline-chat-message">
-                  Write a message
-                </label>
-                <textarea
-                  id="Your Crush's Name-inline-chat-message"
-                  value={chatContent}
-                  onChange={(e) => setChatContent(e.target.value.slice(0, 1000))}
-                  placeholder="Write something sweet..."
-                  rows={1}
-                  maxLength={1000}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleSendMessage(e);
-                    }
-                  }}
-                  data-testid="input-inline-chat-message"
-                />
-                <button
-                  type="submit"
-                  disabled={!isFormValid}
-                  aria-label="Send message"
-                  data-testid="button-inline-chat-send"
-                >
-                  <Send size={16} aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="Your Crush's Name-inline-chat-foot">
-                <span>Enter to send · Shift + Enter for a new line</span>
-                <span>{chatContent.length}/1000</span>
-              </div>
-            </form>
-          </section>
-        )}
-      </main>
-
-      {showNotifyModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
-          onClick={() => setShowNotifyModal(false)}
-        >
-          <div
-            className="w-full max-w-sm rounded-3xl p-6 shadow-2xl relative"
-            style={{
-              background: 'rgba(255, 252, 248, 0.88)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              border: '1.5px solid rgba(255, 255, 255, 0.9)',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between pb-3 border-b border-rose-100">
-              <div className="flex items-center gap-2">
-                <Bell size={18} className="text-pink-600" />
-                <h3 className="text-base font-bold text-slate-800">What She Chose 💖</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowNotifyModal(false)}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-600"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="py-4 space-y-2.5 text-xs text-slate-700">
-              <div className="p-3 rounded-xl bg-white/70 border border-rose-100/60">
-                <p className="font-semibold text-rose-700">Status: She Said YES! ♥</p>
-                <p className="mt-1">
-                  <strong>Date:</strong> {selectedDate || 'Pending pick'}
-                </p>
-                <p>
-                  <strong>Time:</strong> {selectedTime || 'Pending pick'}
-                </p>
-                <p>
-                  <strong>Meal / Vibe:</strong> {selectedMeal || 'Pending pick'}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-2 pt-1">
-              <button
-                type="button"
-                onClick={handleNotifyWhatsApp}
-                className="w-full py-2.5 px-4 rounded-xl text-white text-xs font-semibold flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 shadow-sm cursor-pointer"
-              >
-                <MessageCircle size={15} />
-                <span>Share on WhatsApp</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleNotifyEmail}
-                className="w-full py-2.5 px-4 rounded-xl text-white text-xs font-semibold flex items-center justify-center gap-2 bg-rose-400 hover:bg-rose-500 shadow-sm cursor-pointer"
-              >
-                <Mail size={15} />
-                <span>Email Summary</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyNotification}
-                className="w-full py-2 px-4 rounded-xl text-slate-700 bg-white/80 hover:bg-white text-xs font-semibold flex items-center justify-center gap-2 border border-rose-200"
-              >
-                <Copy size={14} />
-                <span>{notificationCopied ? 'Copied to Clipboard! ♥' : 'Copy Summary'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
