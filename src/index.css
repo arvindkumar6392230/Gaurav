@@ -653,7 +653,7 @@ select:focus-visible,
 }
 
 /* EXACT INLINE CHAT STYLES FROM REPLIT APP */
-.Your Crush's Name-inline-chat {
+.crush-inline-chat {
   --inline-ink: #762b48;
   --inline-body: #744b5b;
   --inline-muted: #a47787;
@@ -674,32 +674,32 @@ select:focus-visible,
   position: relative;
 }
 
-.Your Crush's Name-inline-chat,
-.Your Crush's Name-inline-chat * {
+.crush-inline-chat,
+.crush-inline-chat * {
   box-sizing: border-box;
 }
 
-.Your Crush's Name-inline-chat button,
-.Your Crush's Name-inline-chat input,
-.Your Crush's Name-inline-chat textarea {
+.crush-inline-chat button,
+.crush-inline-chat input,
+.crush-inline-chat textarea {
   font: inherit;
 }
 
-.Your Crush's Name-inline-chat button:focus-visible,
-.Your Crush's Name-inline-chat input:focus-visible,
-.Your Crush's Name-inline-chat textarea:focus-visible {
+.crush-inline-chat button:focus-visible,
+.crush-inline-chat input:focus-visible,
+.crush-inline-chat textarea:focus-visible {
   outline: 3px solid rgba(194, 70, 112, 0.38);
   outline-offset: 3px;
 }
 
-.Your Crush's Name-inline-chat-heading {
+.crush-inline-chat-heading {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 19px 22px 15px;
 }
 
-.Your Crush's Name-inline-chat-icon {
+.crush-inline-chat-icon {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -712,11 +712,11 @@ select:focus-visible,
   transform: rotate(-4deg);
 }
 
-.Your Crush's Name-inline-chat-heading > div {
+.crush-inline-chat-heading > div {
   min-width: 0;
 }
 
-.Your Crush's Name-inline-chat-eyebrow {
+.crush-inline-chat-eyebrow {
   margin: 0 0 3px;
   color: #b36b83;
   font-size: 0.59rem;
@@ -725,7 +725,7 @@ select:focus-visible,
   text-transform: uppercase;
 }
 
-.Your Crush's Name-inline-chat-heading h2 {
+.crush-inline-chat-heading h2 {
   margin: 0;
   color: var(--inline-ink);
   font-family: 'Playfair Display', Georgia, serif;
@@ -733,13 +733,13 @@ select:focus-visible,
   line-height: 1.1;
 }
 
-.Your Crush's Name-inline-chat-subtitle {
+.crush-inline-chat-subtitle {
   margin: 4px 0 0;
   color: #956779;
   font-size: 0.69rem;
 }
 
-.Your Crush's Name-inline-chat-presence {
+.crush-inline-chat-presence {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -754,7 +754,7 @@ select:focus-visible,
   white-space: nowrap;
 }
 
-.Your Crush's Name-inline-chat-presence i {
+.crush-inline-chat-presence i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -762,7 +762,7 @@ select:focus-visible,
   box-shadow: 0 0 0 3px #f9e5eb;
 }
 
-.Your Crush's Name-inline-chat-thread {
+.crush-inline-chat-thread {
   max-height: 255px;
   min-height: 126px;
   overflow-y: auto;
@@ -771,13 +771,13 @@ select:focus-visible,
   scrollbar-width: thin;
 }
 
-.Your Crush's Name-inline-chat-list {
+.crush-inline-chat-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.Your Crush's Name-inline-chat-divider {
+.crush-inline-chat-divider {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -788,15 +788,15 @@ select:focus-visible,
   letter-spacing: 0.06em;
 }
 
-.Your Crush's Name-inline-chat-divider:before,
-.Your Crush's Name-inline-chat-divider:after {
+.crush-inline-chat-divider:before,
+.crush-inline-chat-divider:after {
   height: 1px;
   flex: 1;
   background: #f3e3e8;
   content: "";
 }
 
-.Your Crush's Name-inline-chat-message {
+.crush-inline-chat-message {
   display: flex;
   align-items: flex-end;
   gap: 8px;
@@ -805,13 +805,13 @@ select:focus-visible,
   animation: inline-chat-arrive 0.22s ease both;
 }
 
-.Your Crush's Name-inline-chat-message.is-own {
+.crush-inline-chat-message.is-own {
   flex-direction: row-reverse;
   margin-right: 0;
   margin-left: auto;
 }
 
-.Your Crush's Name-inline-chat-avatar {
+.crush-inline-chat-avatar {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -826,11 +826,11 @@ select:focus-visible,
   font-weight: 700;
 }
 
-.Your Crush's Name-inline-chat-message-body {
+.crush-inline-chat-message-body {
   min-width: 0;
 }
 
-.Your Crush's Name-inline-chat-meta {
+.crush-inline-chat-meta {
   display: flex;
   align-items: baseline;
   gap: 7px;
@@ -840,17 +840,17 @@ select:focus-visible,
   font-weight: 700;
 }
 
-.Your Crush's Name-inline-chat-meta time {
+.crush-inline-chat-meta time {
   color: #b89ba5;
   font-size: 0.56rem;
   font-weight: 400;
 }
 
-.Your Crush's Name-inline-chat-message.is-own .Your Crush's Name-inline-chat-meta {
+.crush-inline-chat-message.is-own .crush-inline-chat-meta {
   justify-content: flex-end;
 }
 
-.Your Crush's Name-inline-chat-bubble {
+.crush-inline-chat-bubble {
   padding: 8px 12px;
   border: 1px solid #f1dce3;
   border-radius: 4px 14px 14px;
@@ -862,7 +862,7 @@ select:focus-visible,
   white-space: pre-wrap;
 }
 
-.Your Crush's Name-inline-chat-bubble.is-rsvp {
+.crush-inline-chat-bubble.is-rsvp {
   border: 1.5px solid rgba(244, 143, 177, 0.85);
   background: linear-gradient(135deg, rgba(255, 240, 245, 0.95), rgba(253, 231, 239, 0.95));
   color: #702e49;
@@ -870,14 +870,14 @@ select:focus-visible,
   box-shadow: 0 4px 14px rgba(200, 90, 123, 0.15);
 }
 
-.Your Crush's Name-inline-chat-message.is-own .Your Crush's Name-inline-chat-bubble {
+.crush-inline-chat-message.is-own .crush-inline-chat-bubble {
   border-color: #f2c6d5;
   border-radius: 14px 4px 14px 14px;
   color: #702e49;
   background: rgba(252, 231, 238, 0.95);
 }
 
-.Your Crush's Name-inline-chat-unsend {
+.crush-inline-chat-unsend {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -892,17 +892,17 @@ select:focus-visible,
   opacity: 0.75;
 }
 
-.Your Crush's Name-inline-chat-unsend:hover:not(:disabled) {
+.crush-inline-chat-unsend:hover:not(:disabled) {
   background: #fdebf1;
   opacity: 1;
 }
 
-.Your Crush's Name-inline-chat-unsend:disabled {
+.crush-inline-chat-unsend:disabled {
   cursor: wait;
   opacity: 0.45;
 }
 
-.Your Crush's Name-inline-chat-state {
+.crush-inline-chat-state {
   display: flex;
   min-height: 104px;
   flex-direction: column;
@@ -913,39 +913,39 @@ select:focus-visible,
   text-align: center;
 }
 
-.Your Crush's Name-inline-chat-state strong {
+.crush-inline-chat-state strong {
   color: var(--inline-ink);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.08rem;
 }
 
-.Your Crush's Name-inline-chat-state > span {
+.crush-inline-chat-state > span {
   color: #956779;
   font-size: 0.69rem;
   line-height: 1.5;
 }
 
-.Your Crush's Name-inline-chat-composer {
+.crush-inline-chat-composer {
   padding: 11px 18px 13px;
   border-top: 1px solid #f3e5ea;
   background: rgba(255, 251, 252, 0.85);
 }
 
-.Your Crush's Name-inline-chat-name {
+.crush-inline-chat-name {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 0 0 8px 2px;
 }
 
-.Your Crush's Name-inline-chat-name label {
+.crush-inline-chat-name label {
   color: #9e6378;
   font-size: 0.61rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.Your Crush's Name-inline-chat-name input {
+.crush-inline-chat-name input {
   width: min(155px, 44%);
   min-width: 0;
   border: 0;
@@ -957,24 +957,24 @@ select:focus-visible,
   font-size: 0.66rem;
 }
 
-.Your Crush's Name-inline-chat-name input:focus {
+.crush-inline-chat-name input:focus {
   outline: none;
   border-bottom-color: #c85a7b;
 }
 
-.Your Crush's Name-inline-chat-name input::placeholder,
-.Your Crush's Name-inline-chat-compose textarea::placeholder {
+.crush-inline-chat-name input::placeholder,
+.crush-inline-chat-compose textarea::placeholder {
   color: #bd9ba7;
 }
 
-.Your Crush's Name-inline-chat-name > span {
+.crush-inline-chat-name > span {
   margin-left: auto;
   color: #b59aa4;
   font-size: 0.58rem;
   text-align: right;
 }
 
-.Your Crush's Name-inline-chat-compose {
+.crush-inline-chat-compose {
   display: flex;
   align-items: flex-end;
   gap: 8px;
@@ -985,12 +985,12 @@ select:focus-visible,
   box-shadow: 0 4px 12px rgba(137, 58, 91, 0.05);
 }
 
-.Your Crush's Name-inline-chat-compose:focus-within {
+.crush-inline-chat-compose:focus-within {
   border-color: #dc91a8;
   box-shadow: 0 0 0 3px rgba(220, 145, 168, 0.15);
 }
 
-.Your Crush's Name-inline-chat-compose textarea {
+.crush-inline-chat-compose textarea {
   flex: 1;
   min-width: 0;
   min-height: 34px;
@@ -1005,7 +1005,7 @@ select:focus-visible,
   line-height: 1.45;
 }
 
-.Your Crush's Name-inline-chat-compose button {
+.crush-inline-chat-compose button {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -1020,17 +1020,17 @@ select:focus-visible,
   transition: background-color 0.15s ease;
 }
 
-.Your Crush's Name-inline-chat-compose button:hover:not(:disabled) {
+.crush-inline-chat-compose button:hover:not(:disabled) {
   background: #b94e70;
 }
 
-.Your Crush's Name-inline-chat-compose button:disabled {
+.crush-inline-chat-compose button:disabled {
   cursor: not-allowed;
   opacity: 0.47;
   box-shadow: none;
 }
 
-.Your Crush's Name-inline-chat-foot {
+.crush-inline-chat-foot {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -1039,7 +1039,7 @@ select:focus-visible,
   font-size: 0.56rem;
 }
 
-.Your Crush's Name-inline-chat-sr-only {
+.crush-inline-chat-sr-only {
   position: absolute;
   overflow: hidden;
   width: 1px;
@@ -1361,4 +1361,3 @@ select:focus-visible,
   background: #fff;
   border-color: #762b48;
 }
-
